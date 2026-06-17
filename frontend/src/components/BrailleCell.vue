@@ -1,5 +1,8 @@
 <template>
-  <svg :width="size" :height="size * 1.5" :viewBox="`0 0 ${size} ${size * 1.5}`">
+  <svg :width="size" :height="size * 1.5" :viewBox="`0 0 ${size} ${size * 1.5}`"
+    class="cursor-pointer transition-all rounded"
+    :class="highlighted ? 'ring-2 ring-yellow-400 bg-gray-700/50' : 'hover:bg-gray-800/50'"
+    @click="handleClick">
     <circle v-for="d in 6" :key="d"
       :cx="dotPos[d][0] * size * 0.45 + size * 0.2"
       :cy="dotPos[d][1] * size * 0.45 + size * 0.15"
@@ -9,9 +12,15 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ dots: number[]; size: number }>()
+const props = defineProps<{ dots: number[]; size: number; highlighted?: boolean }>()
+const emit = defineEmits<{ click: [] }>()
+
 const dotPos: Record<number, [number, number]> = {
   1: [0, 0], 2: [0, 1], 3: [0, 2],
   4: [1, 0], 5: [1, 1], 6: [1, 2],
+}
+
+function handleClick() {
+  emit('click')
 }
 </script>

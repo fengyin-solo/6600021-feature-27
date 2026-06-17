@@ -16,12 +16,24 @@
         <h3 class="text-purple-300 font-bold mb-2">文本输入</h3>
         <textarea v-model="store.inputText" @input="store.translate()"
           class="w-full h-32 bg-gray-800 rounded p-3 text-white resize-none" placeholder="输入英文文本..." />
+        <div v-if="store.inputText" class="mt-3">
+          <div class="text-xs text-gray-500 mb-1">字符对照（点击盲文同步高亮）</div>
+          <div class="flex flex-wrap gap-1 p-2 bg-gray-800 rounded min-h-10">
+            <span v-for="(ch, i) in store.inputText.split('')" :key="i"
+              class="px-2 py-1 rounded text-lg transition-all duration-200"
+              :class="store.highlightedIndex === i ? 'bg-yellow-500/30 text-yellow-300 ring-1 ring-yellow-400 scale-110' : 'text-gray-300'">
+              {{ ch === ' ' ? '␣' : ch }}
+            </span>
+          </div>
+        </div>
       </div>
       <div class="bg-gray-900 rounded-xl p-4">
         <h3 class="text-purple-300 font-bold mb-2">盲文输出</h3>
         <div class="text-4xl tracking-wider text-purple-300 h-16">{{ store.brailleUnicode }}</div>
         <div class="flex flex-wrap gap-2 mt-3">
-          <BrailleCell v-for="(dots, i) in store.brailleOutput" :key="i" :dots="dots" :size="40" />
+          <BrailleCell v-for="(dots, i) in store.brailleOutput" :key="i" :dots="dots" :size="40"
+            :highlighted="store.highlightedIndex === i"
+            @click="store.setHighlightedIndex(store.highlightedIndex === i ? null : i)" />
         </div>
       </div>
     </div>

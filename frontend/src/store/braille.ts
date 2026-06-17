@@ -11,6 +11,11 @@ export const useBrailleStore = defineStore('braille', () => {
   const selectedDots = ref<number[]>([])
   const score = ref({ correct: 0, total: 0 })
   const history = ref<{ input: string; correct: boolean }[]>([])
+  const highlightedIndex = ref<number | null>(null)
+
+  function setHighlightedIndex(index: number | null) {
+    highlightedIndex.value = index
+  }
 
   const brailleUnicode = computed(() =>
     brailleOutput.value.map(d => dotsToUnicode(d)).join('')
@@ -18,6 +23,9 @@ export const useBrailleStore = defineStore('braille', () => {
 
   function translate() {
     brailleOutput.value = textToBraille(inputText.value)
+    if (highlightedIndex.value !== null && highlightedIndex.value >= brailleOutput.value.length) {
+      highlightedIndex.value = null
+    }
   }
 
   function reverseTranslate() {
@@ -63,7 +71,7 @@ export const useBrailleStore = defineStore('braille', () => {
 
   return {
     inputText, brailleOutput, learnMode, quizChar, selectedDots, score, history,
-    brailleUnicode, translate, reverseTranslate, generateQuiz, toggleDot,
-    checkQuizAnswer, resetScore, exportPDF
+    brailleUnicode, highlightedIndex, translate, reverseTranslate, generateQuiz, toggleDot,
+    checkQuizAnswer, resetScore, exportPDF, setHighlightedIndex
   }
 })
